@@ -125,7 +125,7 @@ jupyter notebook solution.ipynb
 
 ## 👤 Author
 
-**Your Name**
+**Mubeen Khan**
 🔗 [LinkedIn](https://www.linkedin.com/in/mubix-dev/) 
 
 ⭐ If you found this project useful, consider giving it a star!
