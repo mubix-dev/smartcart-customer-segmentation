@@ -26,12 +26,60 @@ SmartCart is a growing e-commerce platform that currently runs **generic marketi
 
 ---
 
-## ⚙️ Project Pipeline
+## 🏗️ Architecture
 
+```mermaid
+flowchart TD
+    A[("📂 smartcart_customers.csv<br/>2,240 customers × 22 attributes")] --> B
+
+    subgraph PREP["🧹 Data Preparation"]
+        B["Data Cleaning<br/>Median-fill 24 missing Income values"]
+        C["Feature Engineering<br/>Age · Customer_Tenure_Days · Total_spending · Total_Children · Education groups"]
+        D["Drop Columns<br/>ID, Year_Birth, Marital_Status, Kidhome, Teenhome, Dt_Customer, 6 Mnt* columns"]
+        E["Outlier Removal<br/>Age < 90 · Income < 600k → 2,236 customers"]
+        B --> C --> D --> E
+    end
+
+    subgraph PRE["⚙️ Preprocessing"]
+        F["One-Hot Encoding<br/>Education"]
+        G["StandardScaler"]
+        H["PCA<br/>3 components"]
+        F --> G --> H
+    end
+
+    subgraph K["🔢 Choosing K"]
+        I["Elbow Method<br/>WCSS + KneeLocator"]
+        J["Silhouette Score<br/>K = 2 … 10"]
+        I --> KK{{"K = 4"}}
+        J --> KK
+    end
+
+    subgraph CL["🤖 Clustering"]
+        L["K-Means"]
+        M["Agglomerative Clustering<br/>Ward linkage"]
+    end
+
+    subgraph OUT["📊 Insights"]
+        N["Cluster Profiling<br/>Income · Spending · Children · Channels"]
+        O1["💎 Premium Customers"]
+        O2["🏷️ Deal-Seeking Families"]
+        O3["👀 Engaged Browsers"]
+        O4["🌱 Budget Customers"]
+        P["🎯 Targeted Marketing & Retention Strategy"]
+        N --> O1 & O2 & O3 & O4 --> P
+    end
+
+    E --> F
+    G --> I
+    H --> J
+    H --> L & M
+    KK --> L & M
+    L & M --> N
 ```
-Raw Data → Cleaning → Feature Engineering → Outlier Removal → Encoding
-        → Scaling → PCA → Choosing K → Clustering → Cluster Profiling
-```
+
+<p align="center">
+  🔗 <b>GitHub:</b> <a href="https://github.com/mubix-dev">github.com/mubix-dev</a>
+</p>
 
 ### 1. Data Cleaning
 - Filled 24 missing `Income` values with the median
@@ -107,7 +155,7 @@ smartcart-customer-segmentation/
 ## 🚀 How to Run
 
 ```bash
-git clone https://github.com/<your-username>/smartcart-customer-segmentation.git
+git clone https://github.com/mubix-dev/smartcart-customer-segmentation.git
 cd smartcart-customer-segmentation
 pip install -r requirements.txt
 jupyter notebook solution.ipynb
@@ -126,6 +174,6 @@ jupyter notebook solution.ipynb
 ## 👤 Author
 
 **Mubeen Khan**
-🔗 [LinkedIn](https://www.linkedin.com/in/mubix-dev/) 
+🔗 [LinkedIn](https://www.linkedin.com/in/mubix-dev/) · [GitHub](https://github.com/mubix-dev)
 
 ⭐ If you found this project useful, consider giving it a star!
