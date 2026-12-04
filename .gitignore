@@ -1,0 +1,29 @@
+# Course material (videos & brief) - not part of the repo
+*.ts
+*.pdf
+
+# Practice / scratch notebooks
+smartcart.ipynb
+
+# Jupyter
+.ipynb_checkpoints/
+.virtual_documents/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Environment / secrets
+.env
+
+# OS / editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
